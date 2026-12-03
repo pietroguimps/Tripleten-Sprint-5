@@ -1,18 +1,20 @@
+import pandas as pd
 import scipy.stats
 import streamlit as st
 import time
 
-st.header('Jogando uma moeda')
-
+# estas são variáveis persistentes preservadas à medida que o Streamlin executa novamente esse script
 if 'experiment_no' not in st.session_state:
     st.session_state['experiment_no'] = 0
 
 if 'df_experiment_results' not in st.session_state:
     st.session_state['df_experiment_results'] = pd.DataFrame(columns=['no', 'iterations', 'mean'])
 
+st.header('Jogando uma moeda')
+
 chart = st.line_chart([0.5])
 
-def toss_coin(n): # função que emula o lançamento de uma moeda
+def toss_coin(n):
 
     trial_outcomes = scipy.stats.bernoulli.rvs(p=0.5, size=n)
 
@@ -45,7 +47,6 @@ if start_button:
                      columns=['no', 'iterations', 'mean'])
         ],
         axis=0)
-    st.session_state['df_experiment_results'] = \
-        st.session_state['df_experiment_results'].reset_index(drop=True)
+    st.session_state['df_experiment_results'] = st.session_state['df_experiment_results'].reset_index(drop=True)
 
 st.write(st.session_state['df_experiment_results'])
